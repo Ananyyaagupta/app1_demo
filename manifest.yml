@@ -1,0 +1,37 @@
+modules:
+  jira:globalPage:
+    - key: app1-demo-hello-world-page
+      resource: main
+      resolver:
+        function: resolver
+      title: app1_demo
+      
+  scheduledTrigger:
+    - key: my-db-schema
+      function: runMigration
+      interval: hour
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: runMigration
+      handler: index.runMigration
+      
+  sql:
+    - key: main
+      engine: mysql
+
+resources:
+  - key: main
+    path: static/hello-world/build
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-user
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/302d0ece-037d-42ca-9170-fca057ac0021
